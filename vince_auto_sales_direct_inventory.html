@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vince Auto Sales | Hollywood, FL Vehicle Inventory</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            DEFAULT: '#d4355f',
+                            dark: '#b3284d',
+                            light: '#fdf2f5'
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            dark: '#1ebe5d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f6;
+            color: #111827;
+        }
+        /* Custom scrollbar for modals */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(3px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Sticky Black Top Header -->
+    <header class="sticky top-0 z-40 bg-black text-white shadow-lg border-b border-neutral-800">
+        <!-- Top Utility Bar -->
+        <div class="bg-neutral-950 border-b border-neutral-800 text-xs py-1.5 px-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                <a href="https://maps.google.com/?q=6005+Johnson+St,+Hollywood,+FL+33024" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-neutral-300 hover:text-white transition">
+                    <i class="fa-solid fa-location-dot text-crimson"></i>
+                    <span>6005 Johnson St, Hollywood, FL 33024</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <a href="mailto:comcelnokia2020@gmail.com" class="hidden sm:flex items-center gap-1.5 text-neutral-300 hover:text-white transition">
+                        <i class="fa-regular fa-envelope text-crimson"></i>
+                        <span>comcelnokia2020@gmail.com</span>
+                    </a>
+                    <span class="hidden md:inline text-neutral-500">|</span>
+                    <span class="hidden md:inline text-neutral-400" data-i18n="hours">Mon - Sat: 10:00 AM - 7:00 PM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Nav Bar -->
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 focus:outline-none group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-crimson-dark flex items-center justify-center font-black text-white text-xl shadow-md border border-white/15 group-hover:scale-105 transition">
+                    V
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-extrabold text-lg sm:text-xl tracking-wider uppercase bg-gradient-to-r from-white via-neutral-200 to-neutral-400 bg-clip-text text-transparent">
+                        VINCE AUTO SALES
+                    </span>
+                    <span class="block text-[10px] tracking-[0.2em] text-neutral-400 uppercase font-semibold">
+                        Hollywood, FL
+                    </span>
+                </div>
+            </a>
+
+            <!-- Direct Contact & Bilingual Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Click to Call -->
+                <a href="tel:9546393378" class="flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+                    <i class="fa-solid fa-phone text-crimson"></i>
+                    <span>(954) 639-3378</span>
+                </a>
+
+                <!-- Direct WhatsApp -->
+                <a id="header-wa-btn" href="https://wa.me/19546393378?text=Hi!%20I%27m%20interested%20in%20your%20vehicle%20inventory%20at%20Vince%20Auto%20Sales." target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline" data-i18n="whatsappBtn">WhatsApp</span>
+                </a>
+
+                <!-- Bilingual Toggle -->
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" class="flex items-center gap-1.5 bg-white text-black hover:bg-neutral-200 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition shadow-sm" aria-label="Toggle Language">
+                    <i class="fa-solid fa-globe text-crimson"></i>
+                    <span id="lang-toggle-label">Español</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-r from-black via-neutral-900 to-black text-white py-8 sm:py-10 px-4 border-b-4 border-crimson">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase" data-i18n="heroTitle">VEHICLE INVENTORY</h1>
+            <div class="w-16 h-1 bg-crimson mx-auto my-3 rounded-full"></div>
+            <p class="text-neutral-300 text-sm sm:text-base max-w-2xl mx-auto" data-i18n="heroSubtitle">
+                Browse our hand-picked selection in Hollywood, FL. Message or call directly for instant availability and financing.
+            </p>
+            <div class="mt-4 inline-flex items-center gap-2 bg-neutral-800/80 border border-neutral-700 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-neutral-200">
+                <span class="w-2 h-2 rounded-full bg-whatsapp animate-pulse"></span>
+                <span id="hero-count-text">Showing 68 of 68 vehicles</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- Filter & Search Control Panel -->
+        <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-4 sm:p-5 mb-6">
+            <!-- Top Row: Search + Sort + View Toggle -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-4">
+                <!-- Keyword Search -->
+                <div class="lg:col-span-5 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400"></i>
+                    <input id="search-input" type="text" oninput="applyFilters(true)"
+                           placeholder="Search Make, Model, Year, Trim, Stock #, VIN, Color..."
+                           data-i18n-placeholder="searchPlaceholder"
+                           class="w-full pl-10 pr-4 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson transition">
+                </div>
+
+                <!-- Sort Dropdown -->
+                <div class="lg:col-span-4 flex items-center gap-2">
+                    <label for="sort-select" class="text-xs font-semibold text-neutral-500 uppercase whitespace-nowrap" data-i18n="sortBy">Sort By:</label>
+                    <select id="sort-select" onchange="applyFilters(true)" class="w-full py-2.5 px-3 bg-neutral-50 border border-neutral-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson">
+                        <option value="price-desc" data-i18n="sortPriceDesc">Price: High to Low</option>
+                        <option value="price-asc" data-i18n="sortPriceAsc">Price: Low to High</option>
+                        <option value="miles-asc" data-i18n="sortMilesAsc">Mileage: Low to High</option>
+                        <option value="year-desc" data-i18n="sortYearDesc">Year: Newest First</option>
+                        <option value="make-asc" data-i18n="sortMakeAsc">Make: A to Z</option>
+                    </select>
+                </div>
+
+                <!-- View Mode & Clear -->
+                <div class="lg:col-span-3 flex items-center justify-between lg:justify-end gap-2">
+                    <div class="inline-flex rounded-xl border border-neutral-300 bg-neutral-50 p-1">
+                        <button id="btn-grid-view" onclick="setViewMode('grid')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-black text-white" aria-label="Grid View">
+                            <i class="fa-solid fa-grip"></i>
+                            <span data-i18n="gridView">Grid</span>
+                        </button>
+                        <button id="btn-list-view" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-neutral-600 hover:text-black" aria-label="List View">
+                            <i class="fa-solid fa-list"></i>
+                            <span data-i18n="listView">List</span>
+                        </button>
+                    </div>
+                    <button onclick="resetAllFilters()" class="px-3 py-2 rounded-xl border border-neutral-300 hover:bg-neutral-100 text-xs font-semibold text-neutral-700 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left text-crimson"></i>
+                        <span data-i18n="clearFilters">Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Second Row: Filter Dropdowns -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-3 border-t border-neutral-100">
+                <!-- Make -->
+                <div>
+                    <label class="block text-[11px] font-bold text-neutral-500 uppercase mb-1" data-i18n="filterMake">Make</label>
+                    <select id="filter-make" onchange="applyFilters(true)" class="w-full py-2 px-3 bg-neutral-50 border border-neutral-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                        <option value="" data-i18n="allMakes">All Makes</option>
+                    </select>
+                </div>
+
+                <!-- Body Type -->
+                <div>
+                    <label class="block text-[11px] font-bold text-neutral-500 uppercase mb-1" data-i18n="filterBody">Body Type</label>
+                    <select id="filter-body" onchange="applyFilters(true)" class="w-full py-2 px-3 bg-neutral-50 border border-neutral-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                        <option value="" data-i18n="allBodies">All Body Types</option>
+                        <option value="SUV">SUV</option>
+                        <option value="SEDAN">SEDAN</option>
+                        <option value="COUPE">COUPE</option>
+                        <option value="CONVERTIBLE">CONVERTIBLE</option>
+                        <option value="PICKUP">PICKUP</option>
+                        <option value="VAN">VAN</option>
+                        <option value="HATCHBACK">HATCHBACK</option>
+                    </select>
+                </div>
+
+                <!-- Drivetrain -->
+                <div>
+                    <label class="block text-[11px] font-bold text-neutral-500 uppercase mb-1" data-i18n="filterDrive">Drivetrain</label>
+                    <select id="filter-drive" onchange="applyFilters(true)" class="w-full py-2 px-3 bg-neutral-50 border border-neutral-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                        <option value="" data-i18n="allDrives">All Drivetrains</option>
+                        <option value="AWD">AWD</option>
+                        <option value="4WD">4WD</option>
+                        <option value="RWD">RWD</option>
+                        <option value="FWD">FWD</option>
+                        <option value="2WD">2WD</option>
+                    </select>
+                </div>
+
+                <!-- Max Price -->
+                <div>
+                    <label class="block text-[11px] font-bold text-neutral-500 uppercase mb-1" data-i18n="filterMaxPrice">Max Price</label>
+                    <select id="filter-price" onchange="applyFilters(true)" class="w-full py-2 px-3 bg-neutral-50 border border-neutral-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                        <option value="" data-i18n="anyPrice">Any Price</option>
+                        <option value="10000">$10,000</option>
+                        <option value="15000">$15,000</option>
+                        <option value="20000">$20,000</option>
+                        <option value="25000">$25,000</option>
+                        <option value="30000">$30,000</option>
+                        <option value="40000">$40,000</option>
+                    </select>
+                </div>
+
+                <!-- Title Status -->
+                <div class="col-span-2 sm:col-span-1">
+                    <label class="block text-[11px] font-bold text-neutral-500 uppercase mb-1" data-i18n="filterTitle">Title Status</label>
+                    <select id="filter-title" onchange="applyFilters(true)" class="w-full py-2 px-3 bg-neutral-50 border border-neutral-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                        <option value="" data-i18n="allTitles">All Titles</option>
+                        <option value="CLEAN" data-i18n="cleanTitle">Clean Title</option>
+                        <option value="REBUILT" data-i18n="rebuiltTitle">Rebuilt Title</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Pagination & Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <p id="results-summary" class="text-sm font-semibold text-neutral-700"></p>
+            <div id="pagination-top" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Vehicle Listing Container -->
+        <div id="inventory-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-neutral-200 p-12 text-center my-6">
+            <div class="w-16 h-16 rounded-full bg-neutral-100 flex items-center justify-center mx-auto mb-4 text-neutral-400 text-2xl">
+                <i class="fa-solid fa-car-burst"></i>
+            </div>
+            <h3 class="text-lg font-bold text-neutral-900 mb-1" data-i18n="noResultsTitle">No matching vehicles found</h3>
+            <p class="text-sm text-neutral-500 mb-5" data-i18n="noResultsDesc">Try adjusting your search keywords or clearing some filters.</p>
+            <button onclick="resetAllFilters()" class="bg-crimson hover:bg-crimson-dark text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+                <span data-i18n="resetFiltersBtn">Reset All Filters</span>
+            </button>
+        </div>
+
+        <!-- Bottom Pagination -->
+        <div id="pagination-bottom" class="flex flex-wrap items-center justify-center gap-1.5 mt-8 mb-4"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-neutral-300 border-t border-neutral-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-neutral-800">
+                <!-- Store Info -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3" data-i18n="storeLocation">Store Location</h4>
+                    <p class="text-sm flex items-start gap-2 mb-2">
+                        <i class="fa-solid fa-location-dot text-crimson mt-1"></i>
+                        <a href="https://maps.google.com/?q=6005+Johnson+St,+Hollywood,+FL+33024" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+                            6005 Johnson St<br>Hollywood, FL 33024
+                        </a>
+                    </p>
+                    <p class="text-xs text-neutral-400 mt-2" data-i18n="hoursFooter">Mon - Sat: 10:00 AM - 7:00 PM | Sun: Closed</p>
+                </div>
+
+                <!-- Direct Contact -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3" data-i18n="directContact">Direct Sales Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>
+                            <a href="tel:9546393378" class="flex items-center gap-2 hover:text-white transition">
+                                <i class="fa-solid fa-phone text-crimson w-4"></i>
+                                <span>(954) 639-3378</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/19546393378" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-white transition">
+                                <i class="fa-brands fa-whatsapp text-whatsapp w-4"></i>
+                                <span>WhatsApp: (954) 639-3378</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:comcelnokia2020@gmail.com" class="flex items-center gap-2 hover:text-white transition">
+                                <i class="fa-regular fa-envelope text-crimson w-4"></i>
+                                <span>comcelnokia2020@gmail.com</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Actions -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3" data-i18n="quickActions">Quick Actions</h4>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="openFinanceModal(null)" class="bg-crimson hover:bg-crimson-dark text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition text-center">
+                            <i class="fa-solid fa-file-signature mr-1.5"></i>
+                            <span data-i18n="applyFinancing">Apply for Financing</span>
+                        </button>
+                        <button onclick="openInquiryModal(null)" class="bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition text-center">
+                            <i class="fa-regular fa-comments mr-1.5"></i>
+                            <span data-i18n="generalInquiry">Ask a Question</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer & Copyright -->
+            <div class="pt-6 text-xs text-neutral-500 space-y-2">
+                <p data-i18n="disclaimer">
+                    *Price includes $899 Dealer Services and $1,099 Electronic Filing Fee. Excludes tax, title, license, and registration fees. Estimated monthly payments are for illustrative purposes only and subject to credit approval.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <p>&copy; 2026 Vince Auto Sales — Hollywood, FL. All rights reserved.</p>
+                    <p class="text-neutral-400">Direct Sales Representative Portal</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick-Chat Button -->
+    <a id="floating-wa-btn"
+       href="https://wa.me/19546393378?text=Hi!%20I%27m%20browsing%20Vince%20Auto%20Sales%20inventory%20and%20have%20a%20question."
+       target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105"
+       aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline font-bold text-sm" data-i18n="chatWhatsApp">Chat on WhatsApp</span>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-neutral-900 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2 border border-neutral-700">
+        <i class="fa-solid fa-circle-check text-whatsapp"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: VEHICLE DETAILS & INTERACTIVE PAYMENT CALCULATOR -->
+    <!-- ========================================================= -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto relative">
+            <!-- Sticky Modal Header -->
+            <div class="sticky top-0 z-10 bg-black text-white px-5 py-4 flex items-center justify-between rounded-t-2xl">
+                <div>
+                    <h2 id="dm-title" class="text-lg sm:text-xl font-extrabold leading-tight"></h2>
+                    <p id="dm-trim" class="text-xs text-neutral-300 mt-0.5"></p>
+                </div>
+                <button onclick="closeModal('details-modal')" class="w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white flex items-center justify-center transition" aria-label="Close">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Photo + Specs -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="relative rounded-xl overflow-hidden bg-neutral-100 aspect-[4/3]">
+                            <img id="dm-img" src="" alt="" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3 flex gap-2">
+                                <span id="dm-img-count" class="bg-black/75 text-white text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1.5"></span>
+                                <span id="dm-title-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg"></span>
+                            </div>
+                        </div>
+
+                        <!-- Full Specs Grid -->
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-neutral-500 mb-3" data-i18n="vehicleSpecs">Vehicle Specifications</h3>
+                            <div id="dm-specs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Price + Interactive Payment Calculator + CTAs -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <!-- Price Box -->
+                        <div class="bg-neutral-50 border border-neutral-200 rounded-xl p-4">
+                            <div class="text-xs font-semibold text-neutral-500 uppercase" data-i18n="internetPrice">Internet Price</div>
+                            <div id="dm-price" class="text-3xl font-extrabold text-neutral-900 mt-1"></div>
+                            <div id="dm-price-note" class="text-[11px] text-neutral-500 mt-1" data-i18n="includesFees">*Includes Dealer Fees ($899 Dealer Services + $1,099 Elec. Filing Fee)</div>
+                        </div>
+
+                        <!-- Interactive Payment Calculator -->
+                        <div id="dm-calc-box" class="bg-white border border-neutral-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-700" data-i18n="paymentCalc">Payment Calculator</h3>
+                                <span class="text-xs text-crimson font-bold" id="calc-monthly-display">$0/mo</span>
+                            </div>
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <label class="font-semibold text-neutral-600" data-i18n="downPayment">Down Payment</label>
+                                        <span id="calc-down-val" class="font-bold text-neutral-900">$2,000</span>
+                                    </div>
+                                    <input id="calc-down" type="range" min="0" max="20000" step="250" value="2000" oninput="updateDetailCalculator()" class="w-full accent-crimson cursor-pointer">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block font-semibold text-neutral-600 mb-1" data-i18n="loanTerm">Term (Months)</label>
+                                        <select id="calc-term" onchange="updateDetailCalculator()" class="w-full py-1.5 px-2.5 bg-neutral-50 border border-neutral-300 rounded-lg font-medium">
+                                            <option value="36">36 mo</option>
+                                            <option value="48">48 mo</option>
+                                            <option value="60">60 mo</option>
+                                            <option value="72" selected>72 mo</option>
+                                            <option value="84">84 mo</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block font-semibold text-neutral-600 mb-1">APR (%)</label>
+                                        <input id="calc-apr" type="number" step="0.25" min="0" max="29" value="7.15" oninput="updateDetailCalculator()" class="w-full py-1.5 px-2.5 bg-neutral-50 border border-neutral-300 rounded-lg font-medium">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Direct CTAs -->
+                        <div class="space-y-2.5">
+                            <a id="dm-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3 px-4 rounded-xl transition shadow-sm text-sm">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span data-i18n="whatsappNow">WhatsApp Now</span>
+                            </a>
+                            <button id="dm-inquire-btn" class="w-full flex items-center justify-center gap-2 bg-black hover:bg-neutral-800 text-white font-bold py-3 px-4 rounded-xl transition text-sm">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span data-i18n="confirmAvailability">Confirm Availability</span>
+                            </button>
+                            <button id="dm-finance-btn" class="w-full flex items-center justify-center gap-2 bg-crimson hover:bg-crimson-dark text-white font-bold py-3 px-4 rounded-xl transition text-sm">
+                                <i class="fa-solid fa-file-signature"></i>
+                                <span data-i18n="applyFinancing">Apply for Financing</span>
+                            </button>
+                            <a href="tel:9546393378" class="w-full flex items-center justify-center gap-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold py-2.5 px-4 rounded-xl transition text-sm">
+                                <i class="fa-solid fa-phone text-crimson"></i>
+                                <span data-i18n="callNow">Call (954) 639-3378</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: CONFIRM AVAILABILITY / VEHICLE INQUIRY           -->
+    <!-- ========================================================= -->
+    <div id="inquiry-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto">
+            <div class="bg-black text-white px-5 py-4 flex items-center justify-between rounded-t-2xl">
+                <div>
+                    <h2 class="text-lg font-extrabold" data-i18n="inquiryModalTitle">Confirm Availability</h2>
+                    <p id="inq-vehicle-label" class="text-xs text-neutral-300 mt-0.5"></p>
+                </div>
+                <button onclick="closeModal('inquiry-modal')" class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="inquiry-form" class="p-5 space-y-4" onsubmit="return false;">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="fullName">Full Name *</label>
+                        <input id="inq-name" type="text" required class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="phoneNumber">Phone Number *</label>
+                        <input id="inq-phone" type="tel" required class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="emailAddress">Email</label>
+                        <input id="inq-email" type="email" class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="preferredContact">Preferred Contact</label>
+                        <select id="inq-pref" class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Call" data-i18n="contactCall">Phone Call</option>
+                            <option value="Email">Email</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="messageLabel">Message</label>
+                    <textarea id="inq-message" rows="3" class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson"></textarea>
+                </div>
+
+                <!-- Confirmation Box (Hidden until submitted via Email) -->
+                <div id="inq-confirm-box" class="hidden bg-green-50 border border-green-200 rounded-xl p-3.5 text-xs text-green-900 space-y-2">
+                    <p class="font-bold"><i class="fa-solid fa-circle-check text-green-600 mr-1"></i> <span data-i18n="emailReadyMsg">Your email draft is ready! You can also copy the lead details below:</span></p>
+                    <button type="button" onclick="copyLeadText('inquiry')" class="bg-white border border-green-300 hover:bg-green-100 text-green-800 font-semibold px-3 py-1.5 rounded-lg transition">
+                        <i class="fa-regular fa-copy mr-1"></i> <span data-i18n="copyLeadDetails">Copy Lead Details</span>
+                    </button>
+                </div>
+
+                <!-- Dual Direct Submission Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                    <button type="button" onclick="submitInquiry('whatsapp')" class="flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3 px-4 rounded-xl transition text-sm shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span data-i18n="sendViaWhatsApp">Send via WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="submitInquiry('email')" class="flex items-center justify-center gap-2 bg-black hover:bg-neutral-800 text-white font-bold py-3 px-4 rounded-xl transition text-sm">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span data-i18n="sendViaEmail">Send via Email</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: APPLY FOR FINANCING / PRE-QUALIFY                -->
+    <!-- ========================================================= -->
+    <div id="finance-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto">
+            <div class="bg-crimson text-white px-5 py-4 flex items-center justify-between rounded-t-2xl">
+                <div>
+                    <h2 class="text-lg font-extrabold" data-i18n="financeModalTitle">Apply for Financing</h2>
+                    <p class="text-xs text-pink-100 mt-0.5" data-i18n="financeModalSub">Fast, direct pre-qualification — no shared CRM</p>
+                </div>
+                <button onclick="closeModal('finance-modal')" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="finance-form" class="p-5 space-y-3.5" onsubmit="return false;">
+                <div>
+                    <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="vehicleOfInterest">Vehicle of Interest</label>
+                    <input id="fin-vehicle" type="text" class="w-full px-3 py-2.5 bg-neutral-100 border border-neutral-300 rounded-xl text-sm font-semibold text-neutral-800">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="fullName">Full Name *</label>
+                        <input id="fin-name" type="text" required class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="phoneNumber">Phone Number *</label>
+                        <input id="fin-phone" type="tel" required class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="emailAddress">Email</label>
+                        <input id="fin-email" type="email" class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="creditTier">Estimated Credit Tier</label>
+                        <select id="fin-credit" class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                            <option value="Excellent (720+)">Excellent (720+)</option>
+                            <option value="Good (660-719)">Good (660-719)</option>
+                            <option value="Fair (600-659)">Fair (600-659)</option>
+                            <option value="Rebuilding (<600)">Rebuilding (&lt;600)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="monthlyIncome">Monthly Income ($)</label>
+                        <input id="fin-income" type="number" placeholder="4500" class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="downPayment">Down Payment ($)</label>
+                        <input id="fin-down" type="number" placeholder="2500" class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 mb-1" data-i18n="tradeIn">Trade-In?</label>
+                        <select id="fin-trade" class="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes / Sí</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Confirmation Box -->
+                <div id="fin-confirm-box" class="hidden bg-green-50 border border-green-200 rounded-xl p-3.5 text-xs text-green-900 space-y-2">
+                    <p class="font-bold"><i class="fa-solid fa-circle-check text-green-600 mr-1"></i> <span data-i18n="emailReadyMsg">Your email draft is ready! You can also copy the details below:</span></p>
+                    <button type="button" onclick="copyLeadText('finance')" class="bg-white border border-green-300 hover:bg-green-100 text-green-800 font-semibold px-3 py-1.5 rounded-lg transition">
+                        <i class="fa-regular fa-copy mr-1"></i> <span data-i18n="copyLeadDetails">Copy Lead Details</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                    <button type="button" onclick="submitFinance('whatsapp')" class="flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3 px-4 rounded-xl transition text-sm shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span data-i18n="sendViaWhatsApp">Send via WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="submitFinance('email')" class="flex items-center justify-center gap-2 bg-black hover:bg-neutral-800 text-white font-bold py-3 px-4 rounded-xl transition text-sm">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span data-i18n="sendViaEmail">Send via Email</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // DIRECT SALES REP CONFIGURATION
+        // =========================================================
+        const DIRECT_PHONE = "9546393378";
+        const DIRECT_WA = "19546393378";
+        const DIRECT_EMAIL = "comcelnokia2020@gmail.com";
+        const IMG_PREFIX = "https://imagescf.dealercenter.net/640/480/202502-d8245137005b464683d78a0ed8b41b95/";
+
+        // =========================================================
+        // COMPLETE 68-VEHICLE INVENTORY DATASET
+        // =========================================================
+        const VEHICLES = [
+            {year:2021, make:"CADILLAC", model:"ESCALADE", trim:"SPORT SUV 4D", price:44896, miles:82099, drive:"4WD", trans:"AUTOMATIC", engine:"V8, 6.2 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-380619", vin:"1GYS4EKL6MR380619", body:"SUV", title:"CLEAN", imgCount:20, img:"202611-60a50065eec0494e8ef0ae707c9f9bfa"},
+            {year:2016, make:"CHEVROLET", model:"CORVETTE", trim:"Z06 CONVERTIBLE 2D", price:38896, miles:122000, drive:"RWD", trans:"MANUAL", engine:"V8, SPRCHRGD, 6.2L", doors:2, ext:"RED", int:"BLACK", stock:"MT-603476", vin:"1G1YR3D67G5603476", body:"CONVERTIBLE", title:"CLEAN", imgCount:15, img:"202612-5ba67cf36cd947bd95b72e7d62de9dbd"},
+            {year:2021, make:"GMC", model:"YUKON", trim:"DENALI SPORT UTILITY 4D", price:34896, miles:117612, drive:"4WD", trans:"AUTOMATIC", engine:"V8, ECOTEC3, 6.2 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-182424", vin:"1GKS2DKL6MR182424", body:"SUV", title:"CLEAN", imgCount:19, img:"202612-80c019447fe1428b83f484894f5e5d56"},
+            {year:2020, make:"BMW", model:"X6", trim:"SDRIVE40I SPORT UTILITY 4D", price:32896, miles:88832, drive:"RWD", trans:"AUTOMATIC", engine:"6-CYL, TURBO, 3.0 LITER", doors:4, ext:"BLUE", int:"RED", stock:"MAS-D31157", vin:"5UXCY4C06L9D31157", body:"SUV", title:"CLEAN", imgCount:23, img:"202610-3555a2cc0b7e45789cb5e72534a9ea65"},
+            {year:2025, make:"MERCEDES-BENZ", model:"C-CLASS", trim:"C 300 SEDAN 4D", price:29896, miles:10931, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-280509", vin:"W1KAF4GB2SR280509", body:"SEDAN", title:"CLEAN", imgCount:20, img:"202612-a1fcfef4dd464527bba7fe8b4088f97d"},
+            {year:2020, make:"JEEP", model:"GRAND CHEROKEE", trim:"SRT SPORT UTILITY 4D", price:28896, miles:138000, drive:"4WD", trans:"AUTOMATIC", engine:"V8, HEMI, 6.4 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-132827", vin:"1C4RJFDJ1LC132827", body:"SUV", title:"REBUILT", imgCount:22, img:"202612-2051047522554a139571de7908e02d3e"},
+            {year:2023, make:"BMW", model:"4 SERIES", trim:"430I GRAN COUPE SEDAN 4D", price:28896, miles:86636, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-P23971", vin:"WBA63AV06PFP23971", body:"SEDAN", title:"CLEAN", imgCount:22, img:"202607-07d2d1e8053942b19f64f012e6d8b578"},
+            {year:2019, make:"DODGE", model:"CHARGER", trim:"SCAT PACK SEDAN 4D", price:26896, miles:100841, drive:"RWD", trans:"AUTOMATIC", engine:"V8, HEMI, 6.4 LITER", doors:4, ext:"BLUE", int:"BLACK", stock:"MAS-518786", vin:"2C3CDXGJ6KH518786", body:"SEDAN", title:"CLEAN", imgCount:21, img:"202612-6f6ce41e17a846009d1e2973fb6cfefd"},
+            {year:2022, make:"MERCEDES-BENZ", model:"C-CLASS", trim:"C 300 SEDAN 4D", price:25896, miles:63668, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BLACK", stock:"MAS-015264", vin:"W1KAF4GB5NR015264", body:"SEDAN", title:"CLEAN", imgCount:19, img:"202612-3c9881d579ab486e90e069b96f73570b"},
+            {year:2018, make:"MERCEDES-BENZ", model:"E-CLASS", trim:"E 400 CABRIOLET 2D", price:25896, miles:85153, drive:"RWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:2, ext:"BLACK", int:"BLACK", stock:"MAS-034762", vin:"WDD1K6FB0JF034762", body:"CONVERTIBLE", title:"CLEAN", imgCount:20, img:"202611-adacd5b4ae614725a38d5d4cc8547bb6"},
+            {year:2021, make:"INFINITI", model:"Q60", trim:"RED SPORT 400 COUPE 2D", price:24975, miles:53025, drive:"AWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:2, ext:"RED", int:"WHITE", stock:"MAS-560181", vin:"JN1FV7LL6MM560181", body:"COUPE", title:"REBUILT", imgCount:20, img:"202611-6bce33f836254dd4b8241e11ca9960b8"},
+            {year:2021, make:"BMW", model:"X7", trim:"XDRIVE40I SPORT UTILITY 4D", price:24896, miles:91716, drive:"AWD", trans:"AUTOMATIC", engine:"V6, TURBO, 3.0 LITER", doors:4, ext:"WHITE", int:"BROWN", stock:"MAS-F66168", vin:"5UXCW2C08M9F66168", body:"SUV", title:"CLEAN", imgCount:2, img:"202612-ec44707dd29a4aa49b308b9ab28747af"},
+            {year:2021, make:"FORD", model:"MUSTANG", trim:"GT COUPE 2D", price:24896, miles:56522, drive:"RWD", trans:"AUTOMATIC", engine:"V8, 5.0 LITER", doors:2, ext:"BLACK", int:"BLACK", stock:"MAS-142570", vin:"1FA6P8CFXM5142570", body:"COUPE", title:"CLEAN", imgCount:1, img:"202612-4d9c5ae2c90445a29f51e22c3bf429b3"},
+            {year:2020, make:"BMW", model:"X5", trim:"SDRIVE40I SPORT UTILITY 4D", price:23896, miles:86582, drive:"RWD", trans:"AUTOMATIC", engine:"6-CYL, TURBO, 3.0 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-B38544", vin:"5UXCR4C05L9B38544", body:"SUV", title:"CLEAN", imgCount:18, img:"202611-e3d6de5b0ecb4f47b8c0a232e8fd3e5d"},
+            {year:2022, make:"TESLA", model:"MODEL 3", trim:"LONG RANGE SEDAN 4D", price:23896, miles:103810, drive:"AWD", trans:"AUTOMATIC", engine:"DUAL ELECTRIC MOTORS", doors:4, ext:"WHITE", int:"BLACK", stock:"MAS-104251", vin:"5YJ3E1EB7NF104251", body:"SEDAN", title:"CLEAN", imgCount:20, img:"202610-4f5480a955a44fbeaffa09c1175f4bb0"},
+            {year:2021, make:"GMC", model:"YUKON XL", trim:"SLT SPORT UTILITY 4D", price:23896, miles:170429, drive:"2WD", trans:"AUTOMATIC", engine:"V8, ECOTEC3, 5.3 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-422827", vin:"1GKS1GKD6MR422827", body:"SUV", title:"CLEAN", imgCount:21, img:"202609-e0e9514e6ad04d578c9740c6dfe29c69"},
+            {year:2020, make:"LAND ROVER", model:"RANGE ROVER SPORT", trim:"SE SPORT UTILITY 4D", price:22896, miles:87210, drive:"AWD", trans:"AUTOMATIC", engine:"6-CYL, TURBO, 3.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-716899", vin:"SALWG2SU5LA716899", body:"SUV", title:"CLEAN", imgCount:20, img:"202611-acd343004e9e4c96a07e97cf4e912380"},
+            {year:2020, make:"RAM", model:"1500 CREW CAB", trim:"BIG HORN PICKUP 4D 5 1/2 FT", price:21896, miles:119015, drive:"2WD", trans:"AUTOMATIC", engine:"V8, HEMI, 5.7 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-138940", vin:"1C6RREFT9LN138940", body:"PICKUP", title:"CLEAN", imgCount:22, img:"202610-8af57aebcca243aeb7ab88fd75c9eb10"},
+            {year:2019, make:"INFINITI", model:"Q50", trim:"RED SPORT 400 SEDAN 4D", price:20987, miles:108444, drive:"AWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:4, ext:"RED", int:"BLACK", stock:"MAS-801350", vin:"JN1FV7AR9KM801350", body:"SEDAN", title:"CLEAN", imgCount:20, img:"202611-638cfaddbfe045fca8b2728c078c462d"},
+            {year:2020, make:"MERCEDES-BENZ", model:"A-CLASS", trim:"A 220 4MATIC SEDAN 4D", price:20987, miles:41088, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-211769", vin:"W1K3G4FB3LJ211769", body:"SEDAN", title:"CLEAN", imgCount:23, img:"202608-3129212f14284a68a0fa1b67ce4e9892"},
+            {year:2019, make:"BMW", model:"5 SERIES", trim:"540I XDRIVE SEDAN 4D", price:20896, miles:83420, drive:"AWD", trans:"AUTOMATIC", engine:"6-CYL, TURBO, 3.0 LITER", doors:4, ext:"WHITE", int:"BLACK", stock:"MAS-893058", vin:"WBAJE7C54KG893058", body:"SEDAN", title:"CLEAN", imgCount:21, img:"202611-06bcc840f0db40d4baad1dd3afb9721e"},
+            {year:2018, make:"MERCEDES-BENZ", model:"MERCEDES-AMG C-CLASS", trim:"C 43 AMG SEDAN 4D", price:20896, miles:91253, drive:"AWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:4, ext:"BLUE", int:"BLACK", stock:"BBK-263614", vin:"55SWF6EB0JU263614", body:"SEDAN", title:"CLEAN", imgCount:21, img:"202612-030b15c8ba1d4ba2b899c9fd7139b87f"},
+            {year:2021, make:"MERCEDES-BENZ", model:"GLB", trim:"GLB 250 SPORT UTILITY 4D", price:19987, miles:86623, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-117748", vin:"W1N4M4GB3MW117748", body:"SUV", title:"CLEAN", imgCount:22, img:"202609-14f88acc9d78408d9772da9ff12d0b07"},
+            {year:2020, make:"BMW", model:"X4", trim:"XDRIVE30I SPORT UTILITY 4D", price:19896, miles:101687, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"GRAY", int:"BROWN", stock:"MAS-Z32711", vin:"5UX2V1C05LLZ32711", body:"SUV", title:"CLEAN", imgCount:21, img:"202611-f32a64fa5747440cb9980fb158364b92"},
+            {year:2020, make:"LAND ROVER", model:"RANGE ROVER VELAR", trim:"R-DYNAMIC S P340 SPORT UTILITY 4D", price:18896, miles:94786, drive:"AWD", trans:"AUTOMATIC", engine:"V6, SUPERCHARGED, 3.0 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-246598", vin:"SALYK2FV4LA246598", body:"SUV", title:"CLEAN", imgCount:18, img:"202607-a2341af267314489b51d0b9a8e252217"},
+            {year:2017, make:"MERCEDES-BENZ", model:"S-CLASS", trim:"S 550 4MATIC SEDAN 4D", price:18896, miles:118785, drive:"AWD", trans:"AUTOMATIC", engine:"V8, TWIN TURBO, 4.7 LITER", doors:4, ext:"GRAY", int:"BEIGE", stock:"MAS-340227", vin:"WDDUG8FB5HA340227", body:"SEDAN", title:"CLEAN", imgCount:19, img:"202611-1ce2fbe5c98640d6a57e00af08333b3b"},
+            {year:2020, make:"FORD", model:"MUSTANG", trim:"ECOBOOST COUPE 2D", price:18896, miles:39180, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, ECOBOOST, 2.3 LITER", doors:2, ext:"WHITE", int:"BLACK", stock:"MAS-157551", vin:"1FA6P8TH4L5157551", body:"COUPE", title:"CLEAN", imgCount:17, img:"202612-79e174c00fad4f7794a69fe578093597"},
+            {year:2017, make:"CADILLAC", model:"ESCALADE", trim:"LUXURY SPORT UTILITY 4D", price:18896, miles:119196, drive:"2WD", trans:"AUTOMATIC", engine:"V8, 6.2 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-207897", vin:"1GYS3BKJ6HR207897", body:"SUV", title:"CLEAN", imgCount:15, img:"202605-763abd0b6ac5456097749d09e462f679"},
+            {year:2020, make:"BMW", model:"5 SERIES", trim:"530I SEDAN 4D", price:17896, miles:93011, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"BLACK", int:"BROWN", stock:"MAS-W73699", vin:"WBAJR3C04LWW73699", body:"SEDAN", title:"CLEAN", imgCount:18, img:"202611-38283efb833b4e1ab1d7df7334e2b970"},
+            {year:2021, make:"FORD", model:"EXPLORER", trim:"LIMITED HEV SPORT UTILITY 4D", price:17896, miles:105830, drive:"RWD", trans:"AUTOMATIC", engine:"V6, HYBRID, 3.3 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-A07711", vin:"1FM5K7FWXMNA07711", body:"SUV", title:"CLEAN", imgCount:23, img:"202609-75b027ffb32b404d9f9e6948a9cdae91"},
+            {year:2019, make:"INFINITI", model:"Q50", trim:"RED SPORT 400 SEDAN 4D", price:17896, miles:66700, drive:"AWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:4, ext:"RED", int:"BLACK", stock:"MAS-800639", vin:"JN1FV7AR6KM800639", body:"SEDAN", title:"REBUILT", imgCount:19, img:"202611-6344e14539e447d4b520d0b5defd8ad9"},
+            {year:2021, make:"INFINITI", model:"Q60", trim:"PURE COUPE 2D", price:17896, miles:88243, drive:"RWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:2, ext:"WHITE", int:"BLACK", stock:"MAS-410676", vin:"JN1EV7JKXMM410676", body:"COUPE", title:"CLEAN", imgCount:20, img:"202612-90ea7683a41548d49bfa7bd0c8a25390"},
+            {year:2020, make:"INFINITI", model:"Q50", trim:"RED SPORT 400 SEDAN 4D", price:17896, miles:74087, drive:"RWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-630230", vin:"JN1FV7AP9LM630230", body:"SEDAN", title:"REBUILT", imgCount:21, img:"202611-b2d1f5469fac43eab9da2a9dd3667e87"},
+            {year:2020, make:"PORSCHE", model:"MACAN", trim:"SPORT UTILITY 4D", price:17896, miles:112682, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-B04938", vin:"WP1AA2A58LLB04938", body:"SUV", title:"CLEAN", imgCount:21, img:"202610-eb32b1f25c964469a09a3a1d788ef473"},
+            {year:2019, make:"INFINITI", model:"Q60", trim:"3.0T PURE COUPE 2D", price:17896, miles:66359, drive:"RWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:2, ext:"WHITE", int:"BLACK", stock:"MAS-231624", vin:"JN1EV7EK6KM231624", body:"COUPE", title:"CLEAN", imgCount:20, img:"202611-fc9d6770a70b49e9b6849d37d0728d60"},
+            {year:2020, make:"MERCEDES-BENZ", model:"C-CLASS", trim:"C 300 4MATIC SEDAN 4D", price:16896, miles:129839, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BLACK", stock:"TOP-322942", vin:"55SWF8EB8LU322942", body:"SEDAN", title:"CLEAN", imgCount:21, img:"202612-f7e06ae3b1e948b7ab8392a26a0c3662"},
+            {year:2018, make:"CHEVROLET", model:"TAHOE", trim:"LT SPORT UTILITY 4D", price:16896, miles:118161, drive:"2WD", trans:"AUTOMATIC", engine:"V8, ECOTEC3, 5.3 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-274846", vin:"1GNSCBKCXJR274846", body:"SUV", title:"CLEAN", imgCount:20, img:"202612-e24664a3ee4b4b0b806a457574522fa4"},
+            {year:2018, make:"LAND ROVER", model:"RANGE ROVER VELAR", trim:"S SPORT UTILITY 4D", price:16896, miles:62037, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"SILVER", int:"BLACK", stock:"MAS-761512", vin:"SALYB2RX9JA761512", body:"SUV", title:"CLEAN", imgCount:22, img:"202611-2e197c00c8cf4a68bee3d625abd91408"},
+            {year:2019, make:"BMW", model:"3 SERIES", trim:"330I SEDAN 4D", price:16896, miles:106244, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BEIGE", stock:"MAS-K08513", vin:"WBA5R1C50KAK08513", body:"SEDAN", title:"", imgCount:20, img:"202612-735071867b8a482fb4a7f0fc5e8ae3d9"},
+            {year:2020, make:"LAND ROVER", model:"RANGE ROVER EVOQUE", trim:"P250 SE SPORT UTILITY 4D", price:15896, miles:86192, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BLACK", stock:"MAS-026396", vin:"SALZP2FX1LH026396", body:"SUV", title:"CLEAN", imgCount:21, img:"202610-0a6e8e9cb6e34132a2fbc08a690ab31a"},
+            {year:2018, make:"INFINITI", model:"Q50", trim:"3.0T SPORT SEDAN 4D", price:15896, miles:95172, drive:"AWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:4, ext:"WHITE", int:"BLACK", stock:"MAS-434601", vin:"JN1EV7ARXJM434601", body:"SEDAN", title:"CLEAN", imgCount:2, img:"202612-131d3d7b986f4f01a1341615f3ecc02f"},
+            {year:2021, make:"AUDI", model:"A5", trim:"PREMIUM SEDAN 4D", price:15896, miles:104819, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"RED", int:"BLACK", stock:"MAS-044435", vin:"WAUDACF50MA044435", body:"SEDAN", title:"CLEAN", imgCount:21, img:"202611-dd83109ced1649878d6589aec508b7c6"},
+            {year:2023, make:"FORD", model:"MUSTANG", trim:"ECOBOOST PREMIUM CONVERTIBLE 2D", price:15896, miles:91990, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, ECOBOOST, 2.3 LITER", doors:2, ext:"RED", int:"BLACK", stock:"MAS-103360", vin:"1FATP8UH3P5103360", body:"CONVERTIBLE", title:"CLEAN", imgCount:19, img:"202611-d4fae26d736f414cb2ec0acffcb7a641"},
+            {year:2021, make:"TOYOTA", model:"COROLLA", trim:"SE SEDAN 4D", price:15896, miles:85594, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, 2.0 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-054271", vin:"JTDP4MCE0MJ054271", body:"SEDAN", title:"CLEAN", imgCount:22, img:"202608-f291d0cf9ddf40ed8f8b408c09ef8da6"},
+            {year:2017, make:"BMW", model:"3 SERIES", trim:"330I XDRIVE SEDAN 4D", price:14896, miles:94710, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, SULEV, TURBO, 2.0L", doors:4, ext:"GRAY", int:"BLACK", stock:"BBK-U65331", vin:"WBA8D9G31HNU65331", body:"SEDAN", title:"CLEAN", imgCount:19, img:"202611-22024a14ba7e4f1da0ca0ede80eb1d48"},
+            {year:2019, make:"MERCEDES-BENZ", model:"GLC", trim:"GLC 300 SPORT UTILITY 4D", price:14896, miles:98660, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-545475", vin:"WDC0G4JB1KF545475", body:"SUV", title:"CLEAN", imgCount:22, img:"202609-bcc2600deb354ecaad0d890e7f201bad"},
+            {year:2021, make:"BMW", model:"X1", trim:"XDRIVE28I SPORT UTILITY 4D", price:14896, miles:107390, drive:"AWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BEIGE", stock:"MAS-S89283", vin:"WBXJG9C06M5S89283", body:"SUV", title:"CLEAN", imgCount:18, img:"202605-719dfb3e23774a5089fa2b1dfc6171c3"},
+            {year:2018, make:"ALFA ROMEO", model:"GIULIA", trim:"TI SPORT SEDAN 4D", price:14896, miles:92999, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BLACK", stock:"MAS-598956", vin:"ZARFAECN0J7598956", body:"SEDAN", title:"CLEAN", imgCount:20, img:"202611-e07680683a044959a5deefcf9f17730d"},
+            {year:2018, make:"NISSAN", model:"TITAN XD CREW CAB", trim:"SV PICKUP 4D 6 1/2 FT", price:13896, miles:136000, drive:"4WD", trans:"AUTOMATIC", engine:"V8, 5.6 LITER", doors:4, ext:"WHITE", int:"BLACK", stock:"BBK-524165", vin:"1N6AA1F45JN524165", body:"PICKUP", title:"REBUILT", imgCount:16, img:"202608-a38c85d4af3f4aa0bf39c3c6015af2bb"},
+            {year:2018, make:"MERCEDES-BENZ", model:"C-CLASS", trim:"C 300 SEDAN 4D", price:13896, miles:98022, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BEIGE", stock:"MAS-416139", vin:"WDDWF4JB1JR416139", body:"SEDAN", title:"CLEAN", imgCount:20, img:"202612-ceb7936059f2490980799dcaa69c49ef"},
+            {year:2018, make:"MERCEDES-BENZ", model:"GLC", trim:"GLC 300 SPORT UTILITY 4D", price:13896, miles:105542, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-083383", vin:"WDC0G4JB2JV083383", body:"SUV", title:"CLEAN", imgCount:2, img:"202612-45adbdd2611d4e479cd491adbaf1ee4a"},
+            {year:2019, make:"INFINITI", model:"Q50", trim:"3.0T LUXE SEDAN 4D", price:13896, miles:86433, drive:"AWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:4, ext:"BLUE", int:"BLACK", stock:"MAS-594279", vin:"JN1EV7AR6KM594279", body:"SEDAN", title:"CLEAN", imgCount:20, img:"202611-aaafc061bb4e41d2bfba81caca2a1667"},
+            {year:2015, make:"BMW", model:"X6", trim:"SDRIVE35I SPORT UTILITY 4D", price:13896, miles:141733, drive:"RWD", trans:"AUTOMATIC", engine:"6-CYL, TURBO, 3.0 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-F92086", vin:"5UXKU0C53F0F92086", body:"SUV", title:"CLEAN", imgCount:20, img:"202609-e1c09f28cb314400ae0b86c98caf3741"},
+            {year:2019, make:"MERCEDES-BENZ", model:"GLA", trim:"GLA 250 SPORT UTILITY 4D", price:13896, miles:87206, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BEIGE", stock:"MAS-004410", vin:"WDCTG4EB4KU004410", body:"SUV", title:"CLEAN", imgCount:22, img:"202607-3c598cba09d94ad4b67acd65a3f1e740"},
+            {year:2017, make:"LINCOLN", model:"CONTINENTAL", trim:"SELECT SEDAN 4D", price:13896, miles:66647, drive:"FWD", trans:"AUTOMATIC", engine:"V6, 3.7 LITER", doors:4, ext:"WHITE", int:"BEIGE", stock:"MT-631088", vin:"1LN6L9SK6H5631088", body:"SEDAN", title:"CLEAN", imgCount:19, img:"202611-ca82f38b53a244dca9156987e0ec1505"},
+            {year:2020, make:"CHEVROLET", model:"CAMARO", trim:"LT CONVERTIBLE 2D", price:13896, miles:124672, drive:"RWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:2, ext:"GRAY", int:"BLACK", stock:"MAS-119062", vin:"1G1FB3DX9L0119062", body:"CONVERTIBLE", title:"CLEAN", imgCount:16, img:"202607-61e8311dc687493cb2ffa18671ad5091"},
+            {year:2019, make:"INFINITI", model:"Q50", trim:"3.0T LUXE SEDAN 4D", price:12896, miles:89786, drive:"AWD", trans:"AUTOMATIC", engine:"V6, TWIN TURBO, 3.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-554438", vin:"JN1EV7AR9KM554438", body:"SEDAN", title:"REBUILT", imgCount:22, img:"202609-bc49d103bb524f8389214da31a5e3680"},
+            {year:2018, make:"CHRYSLER", model:"PACIFICA", trim:"TOURING L PLUS MINIVAN 4D", price:12896, miles:90843, drive:"FWD", trans:"AUTOMATIC", engine:"V6, 3.6 LITER", doors:4, ext:"BROWN", int:"GRAY", stock:"BBK-108765", vin:"2C4RC1EG0JR108765", body:"VAN", title:"CLEAN", imgCount:23, img:"202609-897383371b054d56b2330bdf503a0c24"},
+            {year:2017, make:"CHEVROLET", model:"CAMARO", trim:"LT COUPE 2D", price:12896, miles:113735, drive:"RWD", trans:"AUTOMATIC", engine:"V6, 3.6 LITER", doors:2, ext:"SILVER", int:"GRAY", stock:"MAS-208128", vin:"1G1FB1RS8H0208128", body:"COUPE", title:"CLEAN", imgCount:19, img:"202611-27802d49ed4746dcbcedec34db9de556"},
+            {year:2018, make:"AUDI", model:"A3", trim:"PREMIUM SEDAN 4D", price:11896, miles:78354, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"MAS-015693", vin:"WAUAUGFF1J1015693", body:"SEDAN", title:"CLEAN", imgCount:22, img:"202609-d054f6fa30784644a39756f873758c9a"},
+            {year:2016, make:"MERCEDES-BENZ", model:"CLA", trim:"CLA 250 COUPE 4D", price:11896, miles:107764, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"GRAY", int:"BLACK", stock:"BBK-374795", vin:"WDDSJ4EB0GN374795", body:"COUPE", title:"CLEAN", imgCount:18, img:"202610-aca95ab722c24dc68773630d4e0383bb"},
+            {year:2018, make:"AUDI", model:"A3", trim:"PREMIUM SEDAN 4D", price:10987, miles:107403, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 2.0 LITER", doors:4, ext:"WHITE", int:"BROWN", stock:"MAS-006601", vin:"WAUAUGFF2J1006601", body:"SEDAN", title:"CLEAN", imgCount:22, img:"202609-05b482c001194b4aba99ee712d454875"},
+            {year:2017, make:"KIA", model:"SPORTAGE", trim:"EX SPORT UTILITY 4D", price:7896, miles:116262, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, GDI, 2.4 LITER", doors:4, ext:"BLUE", int:"BLACK", stock:"MAS-212570", vin:"KNDPN3AC7H7212570", body:"SUV", title:"CLEAN", imgCount:21, img:"202609-ce5cb1d6bf2c49ab8898b06cab80ce8e"},
+            {year:2014, make:"HONDA", model:"CIVIC", trim:"EX-L SEDAN 4D", price:7896, miles:168228, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, I-VTEC, 1.8 LITER", doors:4, ext:"WHITE", int:"BLACK", stock:"MT-054790", vin:"19XFB2F99EE054790", body:"SEDAN", title:"CLEAN", imgCount:20, img:"202612-4a04a552fdb8456e83154d62f0f0cdcf"},
+            {year:2018, make:"LAND ROVER", model:"RANGE ROVER EVOQUE", trim:"SE PREMIUM SPORT UTILITY 4D", price:6896, miles:137548, drive:"4WD", trans:"AUTOMATIC", engine:"4-CYL, TURBO, 237 HP, 2.0 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-285217", vin:"SALVP2RXXJH285217", body:"SUV", title:"CLEAN", imgCount:20, img:"202610-0f8af22882094ea5b53e8ac064df8b48"},
+            {year:2017, make:"KIA", model:"FORTE", trim:"LX SEDAN 4D", price:5896, miles:104425, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, 2.0 LITER", doors:4, ext:"SILVER", int:"BLACK", stock:"MAS-048597", vin:"3KPFK4A7XHE048597", body:"SEDAN", title:"REBUILT", imgCount:2, img:"202611-a58e1563b4b2441ea7e1dd3475293031"},
+            {year:2011, make:"MINI", model:"COUNTRYMAN", trim:"COOPER HATCHBACK 4D", price:4896, miles:168947, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, 1.6 LITER", doors:4, ext:"BLACK", int:"BLACK", stock:"MAS-M00559", vin:"WMWZB3C53BWM00559", body:"HATCHBACK", title:"CLEAN", imgCount:21, img:"202610-f04108edbd2643118dd9fc6332467b23"},
+            {year:2026, make:"TOYOTA", model:"CAMRY", trim:"SE SEDAN 4D", price:0, miles:33095, drive:"FWD", trans:"AUTOMATIC", engine:"4-CYL, HYBRID, 2.5 LITER", doors:4, ext:"N/A", int:"N/A", stock:"MAS-242055", vin:"4T1DAACK2TU242055", body:"SEDAN", title:"", imgCount:2, img:"202612-e6c686344a6b48f9940ae8fe6fb62e46"}
+        ];
+
+        // =========================================================
+        // BILINGUAL DICTIONARY (EN / ES)
+        // =========================================================
+        const I18N = {
+            en: {
+                hours: "Mon - Sat: 10:00 AM - 7:00 PM",
+                hoursFooter: "Mon - Sat: 10:00 AM - 7:00 PM | Sun: Closed",
+                whatsappBtn: "WhatsApp",
+                heroTitle: "VEHICLE INVENTORY",
+                heroSubtitle: "Browse our hand-picked selection in Hollywood, FL. Message or call directly for instant availability and financing.",
+                searchPlaceholder: "Search Make, Model, Year, Trim, Stock #, VIN, Color...",
+                sortBy: "Sort By:",
+                sortPriceDesc: "Price: High to Low",
+                sortPriceAsc: "Price: Low to High",
+                sortMilesAsc: "Mileage: Low to High",
+                sortYearDesc: "Year: Newest First",
+                sortMakeAsc: "Make: A to Z",
+                gridView: "Grid",
+                listView: "List",
+                clearFilters: "Reset",
+                filterMake: "Make",
+                allMakes: "All Makes",
+                filterBody: "Body Type",
+                allBodies: "All Body Types",
+                filterDrive: "Drivetrain",
+                allDrives: "All Drivetrains",
+                filterMaxPrice: "Max Price",
+                anyPrice: "Any Price",
+                filterTitle: "Title Status",
+                allTitles: "All Titles",
+                cleanTitle: "Clean Title",
+                rebuiltTitle: "Rebuilt Title",
+                noResultsTitle: "No matching vehicles found",
+                noResultsDesc: "Try adjusting your search keywords or clearing some filters.",
+                resetFiltersBtn: "Reset All Filters",
+                storeLocation: "Store Location",
+                directContact: "Direct Sales Contact",
+                quickActions: "Quick Actions",
+                applyFinancing: "Apply for Financing",
+                generalInquiry: "Ask a Question",
+                disclaimer: "*Price includes $899 Dealer Services and $1,099 Electronic Filing Fee. Excludes tax, title, license, and registration fees. Estimated monthly payments are for illustrative purposes only and subject to credit approval.",
+                chatWhatsApp: "Chat on WhatsApp",
+                photos: "photos",
+                includesFeesShort: "*Includes Dealer Fees",
+                includesFees: "*Includes Dealer Fees ($899 Dealer Services + $1,099 Elec. Filing Fee)",
+                callForPrice: "Call for Price",
+                estPayment: "Est.",
+                perMo: "/mo",
+                whatsappNow: "WhatsApp Now",
+                confirmAvailability: "Confirm Availability",
+                applyShort: "Financing",
+                mileage: "Mileage",
+                drivetrain: "Drivetrain",
+                transmission: "Transmission",
+                engine: "Engine",
+                extColor: "Exterior",
+                intColor: "Interior",
+                stock: "Stock #",
+                vin: "VIN",
+                bodyType: "Body",
+                doors: "Doors",
+                vehicleSpecs: "Vehicle Specifications",
+                internetPrice: "Internet Price",
+                paymentCalc: "Payment Calculator",
+                downPayment: "Down Payment",
+                loanTerm: "Term (Months)",
+                callNow: "Call (954) 639-3378",
+                inquiryModalTitle: "Confirm Availability",
+                fullName: "Full Name *",
+                phoneNumber: "Phone Number *",
+                emailAddress: "Email",
+                preferredContact: "Preferred Contact",
+                contactCall: "Phone Call",
+                messageLabel: "Message",
+                emailReadyMsg: "Your email draft is ready! You can also copy the lead details below:",
+                copyLeadDetails: "Copy Lead Details",
+                sendViaWhatsApp: "Send via WhatsApp",
+                sendViaEmail: "Send via Email",
+                financeModalTitle: "Apply for Financing",
+                financeModalSub: "Fast, direct pre-qualification — no shared CRM",
+                vehicleOfInterest: "Vehicle of Interest",
+                creditTier: "Estimated Credit Tier",
+                monthlyIncome: "Monthly Income ($)",
+                tradeIn: "Trade-In?",
+                showAll: "Show All",
+                showing: "Showing",
+                of: "of",
+                vehiclesWord: "vehicles",
+                fillRequired: "Please enter your Name and Phone Number.",
+                copied: "Lead details copied to clipboard!",
+                generalVehicleLabel: "General Inventory Inquiry"
+            },
+            es: {
+                hours: "Lun - Sáb: 10:00 AM - 7:00 PM",
+                hoursFooter: "Lun - Sáb: 10:00 AM - 7:00 PM | Dom: Cerrado",
+                whatsappBtn: "WhatsApp",
+                heroTitle: "INVENTARIO DE VEHÍCULOS",
+                heroSubtitle: "Explora nuestra selección en Hollywood, FL. Escríbenos o llámanos directamente para disponibilidad inmediata y financiamiento.",
+                searchPlaceholder: "Buscar Marca, Modelo, Año, Stock #, VIN, Color...",
+                sortBy: "Ordenar:",
+                sortPriceDesc: "Precio: Mayor a Menor",
+                sortPriceAsc: "Precio: Menor a Mayor",
+                sortMilesAsc: "Millaje: Menor a Mayor",
+                sortYearDesc: "Año: Más Recientes",
+                sortMakeAsc: "Marca: A a Z",
+                gridView: "Cuadrícula",
+                listView: "Lista",
+                clearFilters: "Limpiar",
+                filterMake: "Marca",
+                allMakes: "Todas las Marcas",
+                filterBody: "Carrocería",
+                allBodies: "Todos los Tipos",
+                filterDrive: "Tracción",
+                allDrives: "Todas las Tracciones",
+                filterMaxPrice: "Precio Máx.",
+                anyPrice: "Cualquier Precio",
+                filterTitle: "Título",
+                allTitles: "Todos los Títulos",
+                cleanTitle: "Título Limpio",
+                rebuiltTitle: "Título Reconstruido",
+                noResultsTitle: "No se encontraron vehículos",
+                noResultsDesc: "Intenta cambiar las palabras de búsqueda o limpiar los filtros.",
+                resetFiltersBtn: "Restablecer Filtros",
+                storeLocation: "Ubicación",
+                directContact: "Contacto Directo de Ventas",
+                quickActions: "Acciones Rápidas",
+                applyFinancing: "Aplicar para Financiamiento",
+                generalInquiry: "Hacer una Pregunta",
+                disclaimer: "*El precio incluye $899 de Servicios del Concesionario y $1,099 de Tarifa de Registro Electrónico. No incluye impuestos, título, licencia ni registro. Los pagos mensuales estimados son solo ilustrativos y están sujetos a aprobación de crédito.",
+                chatWhatsApp: "Chatear por WhatsApp",
+                photos: "fotos",
+                includesFeesShort: "*Incluye Tarifas",
+                includesFees: "*Incluye Tarifas ($899 Servicios + $1,099 Registro Electrónico)",
+                callForPrice: "Llamar por Precio",
+                estPayment: "Est.",
+                perMo: "/mes",
+                whatsappNow: "WhatsApp Ahora",
+                confirmAvailability: "Confirmar Disponibilidad",
+                applyShort: "Financiamiento",
+                mileage: "Millaje",
+                drivetrain: "Tracción",
+                transmission: "Transmisión",
+                engine: "Motor",
+                extColor: "Exterior",
+                intColor: "Interior",
+                stock: "Stock #",
+                vin: "VIN",
+                bodyType: "Tipo",
+                doors: "Puertas",
+                vehicleSpecs: "Especificaciones del Vehículo",
+                internetPrice: "Precio de Internet",
+                paymentCalc: "Calculadora de Pago",
+                downPayment: "Pago Inicial",
+                loanTerm: "Plazo (Meses)",
+                callNow: "Llamar (954) 639-3378",
+                inquiryModalTitle: "Confirmar Disponibilidad",
+                fullName: "Nombre Completo *",
+                phoneNumber: "Teléfono *",
+                emailAddress: "Correo Electrónico",
+                preferredContact: "Contacto Preferido",
+                contactCall: "Llamada",
+                messageLabel: "Mensaje",
+                emailReadyMsg: "¡Tu correo está listo! También puedes copiar los datos abajo:",
+                copyLeadDetails: "Copiar Datos",
+                sendViaWhatsApp: "Enviar por WhatsApp",
+                sendViaEmail: "Enviar por Correo",
+                financeModalTitle: "Aplicar para Financiamiento",
+                financeModalSub: "Pre-calificación rápida y directa",
+                vehicleOfInterest: "Vehículo de Interés",
+                creditTier: "Crédito Estimado",
+                monthlyIncome: "Ingreso Mensual ($)",
+                tradeIn: "¿Auto en Parte de Pago?",
+                showAll: "Ver Todos",
+                showing: "Mostrando",
+                of: "de",
+                vehiclesWord: "vehículos",
+                fillRequired: "Por favor ingresa tu Nombre y Teléfono.",
+                copied: "¡Datos copiados al portapapeles!",
+                generalVehicleLabel: "Consulta General de Inventario"
+            }
+        };
+
+        // =========================================================
+        // APPLICATION STATE
+        // =========================================================
+        let currentLang = 'en';
+        let viewMode = 'grid'; // 'grid' | 'list'
+        let currentPage = 1;
+        let pageSize = 25; // 25 or 'all'
+        let filteredVehicles = [...VEHICLES];
+        let activeVehicle = null;
+        let lastLeadText = "";
+
+        function t(key) {
+            return I18N[currentLang][key] || key;
+        }
+
+        // =========================================================
+        // HELPERS
+        // =========================================================
+        function formatCurrency(num) {
+            if (!num || num <= 0) return t('callForPrice');
+            return '$' + num.toLocaleString('en-US');
+        }
+
+        function formatNumber(num) {
+            return Number(num).toLocaleString('en-US');
+        }
+
+        function calcMonthly(price, down, term, apr) {
+            if (!price || price <= 0) return 0;
+            const principal = Math.max(0, price - down);
+            if (principal === 0) return 0;
+            const r = (apr / 100) / 12;
+            if (r === 0) return Math.round(principal / term);
+            const payment = (principal * r * Math.pow(1 + r, term)) / (Math.pow(1 + r, term) - 1);
+            return Math.round(payment);
+        }
+
+        function getPhotoUrl(v) {
+            return `${IMG_PREFIX}${v.img}.jpg`;
+        }
+
+        function getFallbackUrl(v) {
+            const label = encodeURIComponent(`${v.year} ${v.make} ${v.model}`);
+            return `https://placehold.co/640x480/171717/ffffff?text=${label}`;
+        }
+
+        function buildWhatsAppDirectUrl(v) {
+            const priceStr = v.price > 0 ? `$${v.price.toLocaleString('en-US')}` : t('callForPrice');
+            const msg = currentLang === 'en'
+                ? `Hi! I'm interested in the ${v.year} ${v.make} ${v.model} ${v.trim} (Stock #${v.stock}) listed at ${priceStr}. Is it still available?`
+                : `¡Hola! Me interesa el ${v.year} ${v.make} ${v.model} ${v.trim} (Stock #${v.stock}) publicado en ${priceStr}. ¿Todavía está disponible?`;
+            return `https://wa.me/${DIRECT_WA}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // =========================================================
+        // INITIALIZATION
+        // =========================================================
+        function init() {
+            populateMakes();
+            applyFilters(true);
+            updateStaticTranslations();
+        }
+
+        function populateMakes() {
+            const makes = [...new Set(VEHICLES.map(v => v.make))].sort();
+            const select = document.getElementById('filter-make');
+            makes.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = m;
+                select.appendChild(opt);
+            });
+        }
+
+        // =========================================================
+        // BILINGUAL SWITCHING
+        // =========================================================
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'es' : 'en';
+            document.documentElement.lang = currentLang;
+            document.getElementById('lang-toggle-label').textContent = currentLang === 'en' ? 'Español' : 'English';
+            updateStaticTranslations();
+            renderVehicles();
+            renderPagination();
+            updateCounts();
+        }
+
+        function updateStaticTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[currentLang][key]) {
+                    el.textContent = I18N[currentLang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (I18N[currentLang][key]) {
+                    el.setAttribute('placeholder', I18N[currentLang][key]);
+                }
+            });
+
+            // Update general WhatsApp links
+            const genMsg = currentLang === 'en'
+                ? "Hi! I'm browsing Vince Auto Sales inventory and have a question."
+                : "¡Hola! Estoy viendo el inventario de Vince Auto Sales y tengo una pregunta.";
+            const waUrl = `https://wa.me/${DIRECT_WA}?text=${encodeURIComponent(genMsg)}`;
+            document.getElementById('header-wa-btn').href = waUrl;
+            document.getElementById('floating-wa-btn').href = waUrl;
+        }
+
+        // =========================================================
+        // FILTERING, SORTING & VIEW MODES
+        // =========================================================
+        function applyFilters(resetPage = false) {
+            if (resetPage) currentPage = 1;
+
+            const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            const make = document.getElementById('filter-make').value;
+            const body = document.getElementById('filter-body').value;
+            const drive = document.getElementById('filter-drive').value;
+            const maxPrice = parseFloat(document.getElementById('filter-price').value) || 0;
+            const title = document.getElementById('filter-title').value;
+            const sort = document.getElementById('sort-select').value;
+
+            filteredVehicles = VEHICLES.filter(v => {
+                if (make && v.make !== make) return false;
+                if (body && v.body !== body) return false;
+                if (drive && v.drive !== drive) return false;
+                if (maxPrice > 0 && (v.price <= 0 || v.price > maxPrice)) return false;
+                if (title && v.title !== title) return false;
+
+                if (query) {
+                    const haystack = `${v.year} ${v.make} ${v.model} ${v.trim} ${v.stock} ${v.vin} ${v.ext} ${v.int} ${v.body} ${v.drive} ${v.engine}`.toLowerCase();
+                    const terms = query.split(/\s+/);
+                    for (const term of terms) {
+                        if (!haystack.includes(term)) return false;
+                    }
+                }
+                return true;
+            });
+
+            // Sorting
+            filteredVehicles.sort((a, b) => {
+                if (sort === 'price-desc') {
+                    // Keep "Call for Price" (0) at the bottom
+                    if (a.price === 0 && b.price > 0) return 1;
+                    if (b.price === 0 && a.price > 0) return -1;
+                    return b.price - a.price;
+                }
+                if (sort === 'price-asc') {
+                    if (a.price === 0 && b.price > 0) return 1;
+                    if (b.price === 0 && a.price > 0) return -1;
+                    return a.price - b.price;
+                }
+                if (sort === 'miles-asc') return a.miles - b.miles;
+                if (sort === 'year-desc') return b.year - a.year || b.price - a.price;
+                if (sort === 'make-asc') return a.make.localeCompare(b.make) || a.model.localeCompare(b.model);
+                return 0;
+            });
+
+            renderVehicles();
+            renderPagination();
+            updateCounts();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-make').value = '';
+            document.getElementById('filter-body').value = '';
+            document.getElementById('filter-drive').value = '';
+            document.getElementById('filter-price').value = '';
+            document.getElementById('filter-title').value = '';
+            document.getElementById('sort-select').value = 'price-desc';
+            pageSize = 25;
+            applyFilters(true);
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            const btnGrid = document.getElementById('btn-grid-view');
+            const btnList = document.getElementById('btn-list-view');
+            const container = document.getElementById('inventory-container');
+
+            if (mode === 'grid') {
+                btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-black text-white';
+                btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-neutral-600 hover:text-black';
+                container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+            } else {
+                btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-black text-white';
+                btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-neutral-600 hover:text-black';
+                container.className = 'flex flex-col gap-4';
+            }
+            renderVehicles();
+        }
+
+        function updateCounts() {
+            const totalFiltered = filteredVehicles.length;
+            const totalAll = VEHICLES.length;
+            document.getElementById('hero-count-text').textContent =
+                `${t('showing')} ${totalFiltered} ${t('of')} ${totalAll} ${t('vehiclesWord')}`;
+
+            const summaryEl = document.getElementById('results-summary');
+            if (totalFiltered === 0) {
+                summaryEl.textContent = `0 ${t('vehiclesWord')}`;
+                return;
+            }
+            if (pageSize === 'all') {
+                summaryEl.textContent = `${t('showing')} 1–${totalFiltered} ${t('of')} ${totalFiltered} ${t('vehiclesWord')}`;
+            } else {
+                const start = (currentPage - 1) * pageSize + 1;
+                const end = Math.min(currentPage * pageSize, totalFiltered);
+                summaryEl.textContent = `${t('showing')} ${start}–${end} ${t('of')} ${totalFiltered} ${t('vehiclesWord')}`;
+            }
+        }
+
+        // =========================================================
+        // RENDERING VEHICLES
+        // =========================================================
+        function renderVehicles() {
+            const container = document.getElementById('inventory-container');
+            const emptyState = document.getElementById('empty-state');
+
+            if (filteredVehicles.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            let pageItems = filteredVehicles;
+            if (pageSize !== 'all') {
+                const start = (currentPage - 1) * pageSize;
+                pageItems = filteredVehicles.slice(start, start + pageSize);
+            }
+
+            container.innerHTML = pageItems.map(v => viewMode === 'grid' ? buildGridCard(v) : buildListCard(v)).join('');
+        }
+
+        function getTitleBadgeHtml(v) {
+            if (v.title === 'CLEAN') {
+                return `<span class="bg-emerald-600/90 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded-md shadow-sm">${t('cleanTitle')}</span>`;
+            }
+            if (v.title === 'REBUILT') {
+                return `<span class="bg-amber-600/90 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded-md shadow-sm">${t('rebuiltTitle')}</span>`;
+            }
+            return '';
+        }
+
+        function buildGridCard(v) {
+            const estMo = calcMonthly(v.price, Math.min(2000, Math.round(v.price * 0.1)), 72, 7.15);
+            const priceHtml = v.price > 0
+                ? `<div class="text-xl font-extrabold text-neutral-900">${formatCurrency(v.price)}<sup class="text-crimson text-xs">*</sup></div>
+                   <div class="text-[11px] text-neutral-500 font-medium">${t('estPayment')} $${estMo}${t('perMo')}</div>`
+                : `<div class="text-lg font-extrabold text-crimson">${t('callForPrice')}</div>`;
+
+            return `
+                <article class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-neutral-200 overflow-hidden flex flex-col transition duration-200 group">
+                    <!-- Photo -->
+                    <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden cursor-pointer" onclick="openDetailsModal('${v.stock}')">
+                        <img src="${getPhotoUrl(v)}" alt="${v.year} ${v.make} ${v.model}" loading="lazy"
+                             onerror="this.onerror=null;this.src='${getFallbackUrl(v)}';"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                            <span class="bg-black/75 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1">
+                                <i class="fa-solid fa-camera text-[10px]"></i> ${v.imgCount}
+                            </span>
+                            ${getTitleBadgeHtml(v)}
+                        </div>
+                        <div class="absolute bottom-2.5 right-2.5 bg-black/75 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded-md">
+                            ${v.stock}
+                        </div>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div class="cursor-pointer" onclick="openDetailsModal('${v.stock}')">
+                                <h3 class="font-extrabold text-base text-neutral-900 group-hover:text-crimson transition leading-snug">
+                                    ${v.year} ${v.make} ${v.model}
+                                </h3>
+                                <p class="text-xs text-neutral-500 font-medium line-clamp-1">${v.trim}</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                ${priceHtml}
+                            </div>
+                        </div>
+
+                        <!-- Quick Specs Pills -->
+                        <div class="grid grid-cols-2 gap-1.5 text-[11px] text-neutral-600 bg-neutral-50 rounded-xl p-2.5 border border-neutral-100 my-2.5">
+                            <div class="flex items-center gap-1.5 truncate"><i class="fa-solid fa-gauge-high text-crimson w-3.5 text-center"></i> <span>${formatNumber(v.miles)} mi</span></div>
+                            <div class="flex items-center gap-1.5 truncate"><i class="fa-solid fa-dharmachakra text-crimson w-3.5 text-center"></i> <span>${v.drive}</span></div>
+                            <div class="flex items-center gap-1.5 truncate"><i class="fa-solid fa-gears text-crimson w-3.5 text-center"></i> <span>${v.trans}</span></div>
+                            <div class="flex items-center gap-1.5 truncate"><i class="fa-solid fa-palette text-crimson w-3.5 text-center"></i> <span>${v.ext}</span></div>
+                        </div>
+
+                        <!-- Direct Action Buttons -->
+                        <div class="mt-auto pt-2 space-y-2">
+                            <a href="${buildWhatsAppDirectUrl(v)}" target="_blank" rel="noopener noreferrer"
+                               class="w-full flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>${t('whatsappNow')}</span>
+                            </a>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openInquiryModal('${v.stock}')" class="bg-black hover:bg-neutral-800 text-white font-semibold py-2 px-2.5 rounded-xl text-xs transition truncate">
+                                    ${t('confirmAvailability')}
+                                </button>
+                                <button onclick="openFinanceModal('${v.stock}')" class="bg-crimson hover:bg-crimson-dark text-white font-semibold py-2 px-2.5 rounded-xl text-xs transition truncate">
+                                    ${t('applyShort')}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function buildListCard(v) {
+            const estMo = calcMonthly(v.price, Math.min(2000, Math.round(v.price * 0.1)), 72, 7.15);
+            const priceHtml = v.price > 0
+                ? `<div class="text-2xl font-extrabold text-neutral-900">${formatCurrency(v.price)}<sup class="text-crimson text-xs">*</sup></div>
+                   <div class="text-xs text-neutral-500 font-medium">${t('estPayment')} $${estMo}${t('perMo')} • ${t('includesFeesShort')}</div>`
+                : `<div class="text-xl font-extrabold text-crimson">${t('callForPrice')}</div>`;
+
+            return `
+                <article class="bg-white rounded-2xl shadow-sm hover:shadow-lg border border-neutral-200 overflow-hidden grid grid-cols-1 md:grid-cols-12 transition group">
+                    <!-- Photo -->
+                    <div class="md:col-span-4 lg:col-span-3 relative aspect-[4/3] md:aspect-auto bg-neutral-100 overflow-hidden cursor-pointer" onclick="openDetailsModal('${v.stock}')">
+                        <img src="${getPhotoUrl(v)}" alt="${v.year} ${v.make} ${v.model}" loading="lazy"
+                             onerror="this.onerror=null;this.src='${getFallbackUrl(v)}';"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                            <span class="bg-black/75 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1">
+                                <i class="fa-solid fa-camera text-[10px]"></i> ${v.imgCount}
+                            </span>
+                            ${getTitleBadgeHtml(v)}
+                        </div>
+                    </div>
+
+                    <!-- Details -->
+                    <div class="md:col-span-8 lg:col-span-9 p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                            <div class="cursor-pointer" onclick="openDetailsModal('${v.stock}')">
+                                <h3 class="font-extrabold text-lg sm:text-xl text-neutral-900 group-hover:text-crimson transition">
+                                    ${v.year} ${v.make} ${v.model}
+                                </h3>
+                                <p class="text-xs text-neutral-500 font-medium">${v.trim} • ${v.stock} • VIN: ${v.vin}</p>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                ${priceHtml}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-neutral-700 bg-neutral-50 rounded-xl p-3 border border-neutral-100 mb-4">
+                            <div><span class="text-neutral-400 block text-[10px] uppercase font-bold">${t('mileage')}</span><strong>${formatNumber(v.miles)} mi</strong></div>
+                            <div><span class="text-neutral-400 block text-[10px] uppercase font-bold">${t('drivetrain')}</span><strong>${v.drive}</strong></div>
+                            <div><span class="text-neutral-400 block text-[10px] uppercase font-bold">${t('engine')}</span><strong class="truncate block">${v.engine}</strong></div>
+                            <div><span class="text-neutral-400 block text-[10px] uppercase font-bold">${t('extColor')} / ${t('intColor')}</span><strong>${v.ext} / ${v.int}</strong></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <a href="${buildWhatsAppDirectUrl(v)}" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 min-w-[140px] flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>${t('whatsappNow')}</span>
+                            </a>
+                            <button onclick="openInquiryModal('${v.stock}')" class="flex-1 min-w-[140px] bg-black hover:bg-neutral-800 text-white font-semibold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition">
+                                ${t('confirmAvailability')}
+                            </button>
+                            <button onclick="openFinanceModal('${v.stock}')" class="flex-1 min-w-[130px] bg-crimson hover:bg-crimson-dark text-white font-semibold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition">
+                                ${t('applyFinancing')}
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // =========================================================
+        // PAGINATION
+        // =========================================================
+        function renderPagination() {
+            const total = filteredVehicles.length;
+            const topEl = document.getElementById('pagination-top');
+            const botEl = document.getElementById('pagination-bottom');
+
+            if (total === 0) {
+                topEl.innerHTML = '';
+                botEl.innerHTML = '';
+                return;
+            }
+
+            const totalPages = pageSize === 'all' ? 1 : Math.ceil(total / pageSize);
+            let html = '';
+
+            if (totalPages > 1) {
+                html += `<button onclick="goToPage(${Math.max(1, currentPage - 1)})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 disabled:opacity-40 text-xs font-bold transition"><i class="fa-solid fa-chevron-left"></i></button>`;
+                for (let i = 1; i <= totalPages; i++) {
+                    const activeCls = i === currentPage
+                        ? 'bg-black text-white border-black'
+                        : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100';
+                    html += `<button onclick="goToPage(${i})" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${activeCls}">${i}</button>`;
+                }
+                html += `<button onclick="goToPage(${Math.min(totalPages, currentPage + 1)})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 disabled:opacity-40 text-xs font-bold transition"><i class="fa-solid fa-chevron-right"></i></button>`;
+            }
+
+            if (total > 25) {
+                const isAll = pageSize === 'all';
+                html += `<button onclick="setPageSize('${isAll ? 25 : 'all'}')" class="ml-1 px-3 py-1.5 rounded-lg border text-xs font-bold transition ${isAll ? 'bg-crimson text-white border-crimson' : 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-100'}">${isAll ? '25 / Page' : `${t('showAll')} (${total})`}</button>`;
+            }
+
+            topEl.innerHTML = html;
+            botEl.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderVehicles();
+            renderPagination();
+            updateCounts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setPageSize(size) {
+            pageSize = size === 'all' ? 'all' : Number(size);
+            currentPage = 1;
+            renderVehicles();
+            renderPagination();
+            updateCounts();
+        }
+
+        // =========================================================
+        // MODALS: DETAILS, INQUIRY & FINANCING
+        // =========================================================
+        function findVehicle(stock) {
+            return VEHICLES.find(v => v.stock === stock) || null;
+        }
+
+        function openDetailsModal(stock) {
+            const v = findVehicle(stock);
+            if (!v) return;
+            activeVehicle = v;
+
+            document.getElementById('dm-title').textContent = `${v.year} ${v.make} ${v.model}`;
+            document.getElementById('dm-trim').textContent = `${v.trim} • ${v.stock}`;
+
+            const imgEl = document.getElementById('dm-img');
+            imgEl.src = getPhotoUrl(v);
+            imgEl.alt = `${v.year} ${v.make} ${v.model}`;
+            imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = getFallbackUrl(v); };
+
+            document.getElementById('dm-img-count').innerHTML = `<i class="fa-solid fa-camera"></i> ${v.imgCount} ${t('photos')}`;
+
+            const badgeEl = document.getElementById('dm-title-badge');
+            if (v.title === 'CLEAN') {
+                badgeEl.textContent = t('cleanTitle');
+                badgeEl.className = 'bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg';
+            } else if (v.title === 'REBUILT') {
+                badgeEl.textContent = t('rebuiltTitle');
+                badgeEl.className = 'bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg';
+            } else {
+                badgeEl.textContent = '';
+                badgeEl.className = 'hidden';
+            }
+
+            const specs = [
+                [t('mileage'), `${formatNumber(v.miles)} mi`],
+                [t('drivetrain'), v.drive],
+                [t('transmission'), v.trans],
+                [t('engine'), v.engine],
+                [t('bodyType'), v.body],
+                [t('doors'), `${v.doors}`],
+                [t('extColor'), v.ext],
+                [t('intColor'), v.int],
+                [t('stock'), v.stock],
+                [t('vin'), v.vin]
+            ];
+
+            document.getElementById('dm-specs').innerHTML = specs.map(([label, val]) => `
+                <div class="bg-neutral-50 border border-neutral-200 rounded-lg p-2.5">
+                    <span class="block text-[10px] font-bold uppercase text-neutral-400">${label}</span>
+                    <span class="block font-bold text-neutral-900 mt-0.5 break-all">${val}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('dm-price').textContent = formatCurrency(v.price);
+            const calcBox = document.getElementById('dm-calc-box');
+            if (v.price > 0) {
+                calcBox.classList.remove('hidden');
+                const downSlider = document.getElementById('calc-down');
+                downSlider.max = Math.max(5000, Math.round(v.price * 0.5 / 250) * 250);
+                downSlider.value = Math.min(2000, Number(downSlider.max));
+                updateDetailCalculator();
+            } else {
+                calcBox.classList.add('hidden');
+            }
+
+            document.getElementById('dm-wa-btn').href = buildWhatsAppDirectUrl(v);
+            document.getElementById('dm-inquire-btn').onclick = () => {
+                closeModal('details-modal');
+                openInquiryModal(v.stock);
+            };
+            document.getElementById('dm-finance-btn').onclick = () => {
+                closeModal('details-modal');
+                openFinanceModal(v.stock);
+            };
+
+            document.getElementById('details-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateDetailCalculator() {
+            if (!activeVehicle || activeVehicle.price <= 0) return;
+            const down = Number(document.getElementById('calc-down').value) || 0;
+            const term = Number(document.getElementById('calc-term').value) || 72;
+            const apr = Number(document.getElementById('calc-apr').value) || 0;
+            document.getElementById('calc-down-val').textContent = '$' + formatNumber(down);
+            const mo = calcMonthly(activeVehicle.price, down, term, apr);
+            document.getElementById('calc-monthly-display').textContent = `$${formatNumber(mo)}${t('perMo')}`;
+        }
+
+        function openInquiryModal(stock) {
+            const v = stock ? findVehicle(stock) : null;
+            activeVehicle = v;
+            document.getElementById('inq-confirm-box').classList.add('hidden');
+
+            if (v) {
+                const priceStr = formatCurrency(v.price);
+                document.getElementById('inq-vehicle-label').textContent = `${v.year} ${v.make} ${v.model} (${v.stock}) — ${priceStr}`;
+                document.getElementById('inq-message').value = currentLang === 'en'
+                    ? `Hi, I'd like to confirm availability for the ${v.year} ${v.make} ${v.model} (Stock #${v.stock}) listed at ${priceStr}.`
+                    : `Hola, me gustaría confirmar la disponibilidad del ${v.year} ${v.make} ${v.model} (Stock #${v.stock}) publicado en ${priceStr}.`;
+            } else {
+                document.getElementById('inq-vehicle-label').textContent = t('generalVehicleLabel');
+                document.getElementById('inq-message').value = currentLang === 'en'
+                    ? "Hi, I have a question about your inventory at Vince Auto Sales."
+                    : "Hola, tengo una pregunta sobre su inventario en Vince Auto Sales.";
+            }
+
+            document.getElementById('inquiry-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openFinanceModal(stock) {
+            const v = stock ? findVehicle(stock) : null;
+            activeVehicle = v;
+            document.getElementById('fin-confirm-box').classList.add('hidden');
+
+            document.getElementById('fin-vehicle').value = v
+                ? `${v.year} ${v.make} ${v.model} (${v.stock}) - ${formatCurrency(v.price)}`
+                : t('generalVehicleLabel');
+
+            document.getElementById('finance-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // =========================================================
+        // DIRECT LEAD SUBMISSION (WHATSAPP + EMAIL)
+        // =========================================================
+        function submitInquiry(channel) {
+            const name = document.getElementById('inq-name').value.trim();
+            const phone = document.getElementById('inq-phone').value.trim();
+            const email = document.getElementById('inq-email').value.trim() || 'Not provided';
+            const pref = document.getElementById('inq-pref').value;
+            const message = document.getElementById('inq-message').value.trim();
+
+            if (!name || !phone) {
+                showToast(t('fillRequired'));
+                return;
+            }
+
+            const vehicleTitle = activeVehicle
+                ? `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} (Stock #${activeVehicle.stock}, ${formatCurrency(activeVehicle.price)})`
+                : t('generalVehicleLabel');
+
+            const bodyText = [
+                `NEW VEHICLE INQUIRY - VINCE AUTO SALES`,
+                `Vehicle: ${vehicleTitle}`,
+                `Name: ${name}`,
+                `Phone: ${phone}`,
+                `Email: ${email}`,
+                `Preferred Contact: ${pref}`,
+                `Message: ${message}`
+            ].join('\n');
+
+            lastLeadText = bodyText;
+
+            if (channel === 'whatsapp') {
+                window.open(`https://wa.me/${DIRECT_WA}?text=${encodeURIComponent(bodyText)}`, '_blank', 'noopener,noreferrer');
+            } else {
+                const subject = `Inquiry: ${vehicleTitle} - ${name}`;
+                document.getElementById('inq-confirm-box').classList.remove('hidden');
+                window.location.href = `mailto:${DIRECT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+            }
+        }
+
+        function submitFinance(channel) {
+            const vehicle = document.getElementById('fin-vehicle').value.trim() || t('generalVehicleLabel');
+            const name = document.getElementById('fin-name').value.trim();
+            const phone = document.getElementById('fin-phone').value.trim();
+            const email = document.getElementById('fin-email').value.trim() || 'Not provided';
+            const credit = document.getElementById('fin-credit').value;
+            const income = document.getElementById('fin-income').value.trim() || 'Not provided';
+            const down = document.getElementById('fin-down').value.trim() || 'Not provided';
+            const trade = document.getElementById('fin-trade').value;
+
+            if (!name || !phone) {
+                showToast(t('fillRequired'));
+                return;
+            }
+
+            const bodyText = [
+                `NEW FINANCING APPLICATION - VINCE AUTO SALES`,
+                `Vehicle: ${vehicle}`,
+                `Name: ${name}`,
+                `Phone: ${phone}`,
+                `Email: ${email}`,
+                `Estimated Credit: ${credit}`,
+                `Monthly Income: $${income}`,
+                `Down Payment: $${down}`,
+                `Trade-In: ${trade}`
+            ].join('\n');
+
+            lastLeadText = bodyText;
+
+            if (channel === 'whatsapp') {
+                window.open(`https://wa.me/${DIRECT_WA}?text=${encodeURIComponent(bodyText)}`, '_blank', 'noopener,noreferrer');
+            } else {
+                const subject = `Financing Application: ${vehicle} - ${name}`;
+                document.getElementById('fin-confirm-box').classList.remove('hidden');
+                window.location.href = `mailto:${DIRECT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+            }
+        }
+
+        function copyLeadText() {
+            if (!lastLeadText) return;
+            const ta = document.createElement('textarea');
+            ta.value = lastLeadText;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(t('copied'));
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // Close modals on backdrop click or Escape key
+        ['details-modal', 'inquiry-modal', 'finance-modal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) closeModal(id);
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['details-modal', 'inquiry-modal', 'finance-modal'].forEach(closeModal);
+            }
+        });
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
